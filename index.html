@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="shortcut icon" href="redimi.png" type="image/x-icon">
+    <title>Sentinela Digital - Master Gestão 2026</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a; --bg-card: #1e293b; --accent: #38bdf8;
+            --text: #f8fafc; --success: #22c55e; --danger: #ef4444; --warning: #fbbf24;
+        }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg-dark); color: var(--text); line-height: 1.6; }
+        header { background: var(--bg-card); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent); position: sticky; top: 0; z-index: 1000; }
+        .logo-img { width: 45px; filter: drop-shadow(0 0 5px var(--accent)); }
+        .menu-btn { background: none; border: none; color: var(--accent); font-size: 2rem; cursor: pointer; padding: 0; }
+        .nav-menu { display: none; position: absolute; top: 70px; right: 20px; background: var(--bg-card); border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.5); z-index: 2000; }
+        .nav-menu button { background: none; border: none; color: white; padding: 15px 25px; width: 100%; text-align: left; cursor: pointer; font-weight: bold; }
+        .nav-menu button:hover { background: var(--accent); color: var(--bg-dark); }
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .card { background: var(--bg-card); padding: 35px; border-radius: 15px; border: 1px solid #334155; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h1, h2 { color: var(--accent); border-bottom: 1px solid rgba(56, 189, 248, 0.2); padding-bottom: 8px; }
+        .study-section { margin-bottom: 20px; padding: 15px; border-radius: 10px; background: rgba(15, 23, 42, 0.4); border-left: 4px solid var(--accent); }
+        .study-section p { font-size: 0.95rem; color: #cbd5e1; margin-top: 5px; }
+        .btn-primary { background: var(--accent); color: var(--bg-dark); border: none; padding: 15px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; margin: 10px 5px; text-decoration: none; display: inline-block; }
+        input { padding: 15px; width: 100%; max-width: 300px; border-radius: 8px; border: 1px solid var(--accent); background: #0f172a; color: white; margin-bottom: 20px; text-align: center; }
+        
+        /* Estilos Biometria */
+        .sig-container { text-align: center; margin-top: 30px; padding: 20px; background: #0f172a; border-radius: 15px; border: 1px solid var(--accent); display: none; }
+        .progress-wrap { width: 100%; height: 12px; background: #334155; border-radius: 10px; margin: 20px 0; display: none; overflow: hidden; }
+        #p-bar { width: 0%; height: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width 0.1s linear; }
+        .btn-bio { width: 110px; height: 110px; border-radius: 50%; border: 4px solid var(--accent); background: #1e293b; color: var(--accent); font-weight: bold; cursor: pointer; user-select: none; transition: 0.2s; }
+        .btn-bio:active { background: var(--accent); color: white; transform: scale(0.9); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #0f172a; }
+        th, td { border: 1px solid var(--accent); padding: 12px; text-align: left; }
+        @media print { .no-print, header, .btn-primary, #video-area, .menu-btn, .sig-container { display: none !important; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="display:flex; align-items:center; gap:12px;">
+        <img src="redimi.png" alt="Logo" class="logo-img">
+        <h2 style="margin:0;">Sentinela Digital</h2>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="nav-menu" id="navMenu">
+        <button onclick="loginGestor()">Acesso Gestor</button>
+    </div>
+</header>
+
+<div class="container" id="main-view">
+    <div class="card" style="text-align: center; padding: 60px 20px;">
+        <h1>🛡️ Treinamento Segurança 2026</h1>
+        <p>Digite seu nome para iniciar o conteúdo técnico:</p>
+        <input type="text" id="userName" placeholder="Nome Completo do Agente"><br>
+        <button class="btn-primary" onclick="startStudy()">ACESSAR ESTUDOS</button>
+    </div>
+</div>
+
+<script>
+    let authTimer, progress = 0;
+
+    function toggleMenu() {
+        const m = document.getElementById('navMenu');
+        m.style.display = m.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function loginGestor() {
+        toggleMenu();
+        if(prompt("Senha do Gestor:") === "362514") showGestor();
+        else alert("Senha Incorreta!");
+    }
+
+    function showGestor() {
+        const logs = JSON.parse(localStorage.getItem('logs') || "[]");
+        document.getElementById('main-view').innerHTML = `
+            <div class="card">
+                <h2>📊 Painel do Gestor - Logs</h2>
+                <table><tr><th>Nome</th><th>Data/Hora</th></tr>
+                ${logs.length === 0 ? "<tr><td colspan='2'>Sem registros</td></tr>" : logs.map(l => `<tr><td>${l.n}</td><td>${l.d}</td></tr>`).join('')}
+                </table><br><button class="btn-primary" onclick="location.reload()">VOLTAR</button>
+                <button class="btn-primary" style="background:var(--danger)" onclick="localStorage.removeItem('logs');showGestor()">LIMPAR</button>
+            </div>`;
+    }
+
+    function startStudy() {
+        const name = document.getElementById('userName').value;
+        if(!name) return alert("Por favor, digite seu nome.");
+        document.getElementById('main-view').innerHTML = `
+            <div class="card">
+                <center><h2>Manual de Estudo</h2><p>Agente: <strong>${name}</strong></p></center>
+                <div class="study-section"><h2>01. Postura</h2><p><strong>Resumo:</strong> O agente deve manter a coluna ereta e braços visíveis. A postura transmite autoridade preventiva e prontidão operacional.</p></div>
+                <div class="study-section"><h2>02. Triagem</h2><p><strong>Resumo:</strong> Processo de verificação de identidade. Nunca permita a entrada sem o registro completo dos dados e conferência de documentos.</p></div>
+                <div class="study-section"><h2>03. Monitoramento</h2><p><strong>Resumo:</strong> Observação ativa das câmeras. O foco deve estar em pontos cegos e áreas críticas, buscando identificar padrões suspeitos.</p></div>
+                <div class="study-section"><h2>04. Suspeitos</h2><p><strong>Resumo:</strong> Análise visual de indivíduos com comportamento nervoso. A detecção precoce evita a consumação do delito.</p></div>
+                <div class="study-section"><h2>05. Abordagem</h2><p><strong>Resumo:</strong> Técnica cordial. Ao notar algo estranho, use o "Posso Ajudar?" para desestabilizar a intenção criminosa sem gerar conflito.</p></div>
+                <div class="study-section"><h2>06. Tecnologia</h2><p><strong>Resumo:</strong> Operação de scanners e portais. É dever do agente conhecer a sensibilidade dos equipamentos e protocolos de inspeção.</p></div>
+                <div class="study-section"><h2>07. Saída</h2><p><strong>Resumo:</strong> Em caso de disparo de alarmes, a conferência de notas fiscais deve ser feita de forma educada, técnica e profissional.</p></div>
+                <div class="study-section"><h2>08. Local de Crime</h2><p><strong>Resumo:</strong> A preservação é prioridade. Não altere a cena e impeça o trânsito de pessoas até a chegada da autoridade policial.</p></div>
+                <div class="study-section"><h2>09. Crises</h2><p><strong>Resumo:</strong> Mantenha a calma, utilize verbalização clara e acione o apoio imediatamente via rádio ou botão de pânico.</p></div>
+                <div class="study-section"><h2>10. Relatório</h2><p><strong>Resumo:</strong> O Livro de Ocorrências deve ser preenchido sem rasuras, relatando fatos, nomes e características detalhadas.</p></div>
+                
+                <div id="video-area" style="text-align:center; margin-top:40px; padding:20px; border:2px dashed var(--accent); border-radius:10px;">
+                    <h3>📹 ETAPA FINAL: VÍDEO TÉCNICO</h3>
+                    <a href="https://youtu.be/AO_ETbel45Q" target="_blank" class="btn-primary" style="background:var(--warning);color:#000" onclick="document.getElementById('signature-area').style.display='block'">▶ ASSISTIR VÍDEO NO YOUTUBE</a>
+                </div>
+
+                <div class="sig-container" id="signature-area">
+                    <h3 style="color:var(--success);">✅ Estudo Concluído!</h3>
+                    <p>Mantenha pressionado para validar sua assinatura digital:</p>
+                    <button class="btn-bio" onmousedown="hold(true)" onmouseup="hold(false)" ontouchstart="hold(true)" ontouchend="hold(false)">SEGURE PARA<br>ASSINAR</button>
+                    <div class="progress-wrap" id="wrap"><div id="p-bar"></div></div>
+                    <div id="finish-area" style="display:none"><button class="btn-primary" onclick="finalizar('${name}')">GERAR CERTIFICADO</button></div>
+                </div>
+            </div>`;
+    }
+
+    function hold(active) {
+        const bar = document.getElementById('p-bar');
+        document.getElementById('wrap').style.display = 'block';
+        if(active) {
+            authTimer = setInterval(() => {
+                progress += 5;
+                bar.style.width = progress + "%";
+                if(progress >= 100) {
+                    clearInterval(authTimer);
+                    document.getElementById('finish-area').style.display = 'block';
+                    document.querySelector('.btn-bio').style.display = 'none';
+                }
+            }, 100);
+        } else if(progress < 100) {
+            clearInterval(authTimer); progress = 0; bar.style.width = "0%";
+        }
+    }
+
+    function finalizar(name) {
+        const logs = JSON.parse(localStorage.getItem('logs') || "[]");
+        logs.push({n: name, d: new Date().toLocaleString('pt-BR')});
+        localStorage.setItem('logs', JSON.stringify(logs));
+
+        document.getElementById('main-view').innerHTML = `
+            <div class="card" style="background:white; color:black; border:10px double var(--accent); text-align:center; padding:50px;">
+                <h1>CERTIFICADO DE CAPACITAÇÃO</h1>
+                <p>Certificamos que o agente</p>
+                <h2 style="font-size:2.2rem; text-transform:uppercase;">${name}</h2>
+                <p>concluiu o treinamento <strong>Master Gestão 2026</strong>.</p>
+                <div style="margin-top:40px; border-top:2px solid #000; display:inline-block; padding:10px 50px;">
+                    <p>Assinatura Digital Validada: ${new Date().toLocaleDateString('pt-BR')}</p>
+                    <small>ID Autenticação: SENTINELA-${Math.floor(Math.random()*1000000)}</small>
+                </div><br>
+                <button class="btn-primary no-print" onclick="window.print()" style="margin-top:30px;">SALVAR EM PDF</button>
+            </div>`;
+    }
+</script>
+</body>
+</html>
